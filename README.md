@@ -16,6 +16,7 @@ The server is built with Python using the `mcp` SDK and connects to Odoo via its
   - **Purchases**: Find, create, and confirm purchase orders.
   - **Stock**: Manage stock movements, check availability, and handle transfers.
   - **CRM**: Find, create, and update CRM opportunities.
+  - **Accounting/Invoicing**: List invoices, get invoice details, and list customer payments.
 
 ## Setup and Installation
 
@@ -81,6 +82,11 @@ The server exposes the following tools, categorized by module:
 - **`find_opportunities`**: Finds CRM opportunities with filters for name, customer, or stage.
 - **`create_opportunity`**: Creates a new CRM opportunity.
 - **`update_opportunity_stage`**: Updates the stage of an existing opportunity.
+
+### Account Tools (`account_tools.py`)
+- **`list_invoices`**: Lists invoices with optional filters for state, customer, and date range.
+- **`get_invoice_details`**: Retrieves the details of a specific invoice.
+- **`list_customer_payments`**: Lists the payments recorded for a specific customer.
 
 ---
 

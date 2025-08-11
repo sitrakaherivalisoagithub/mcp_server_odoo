@@ -26,6 +26,7 @@ from odoo_server.tools.sales_tools import register_sales_tools
 from odoo_server.tools.purchase_tools import register_purchase_tools
 from odoo_server.tools.stock_tools import register_stock_tools
 from odoo_server.tools.crm_tools import register_crm_tools
+from odoo_server.tools.account_tools import register_account_tools
 
 logger = logging.getLogger(__name__)
 
@@ -81,6 +82,7 @@ def main(
     purchase_tools, purchase_handler = register_purchase_tools(app, odoo)
     stock_tools, stock_handler = register_stock_tools(app, odoo)
     crm_tools, crm_handler = register_crm_tools(app, odoo)
+    account_tools, account_handler = register_account_tools(app, odoo)
 
     # Create a central tool handler mapping
     tool_handlers = {
@@ -89,12 +91,13 @@ def main(
         **{tool.name: purchase_handler for tool in purchase_tools},
         **{tool.name: stock_handler for tool in stock_tools},
         **{tool.name: crm_handler for tool in crm_tools},
+        **{tool.name: account_handler for tool in account_tools},
     }
 
     # Register a single handler to list all tools from all modules
     @app.list_tools()
     async def handle_list_tools() -> list[types.Tool]:
-        return partner_tools + sales_tools + purchase_tools + stock_tools + crm_tools
+        return partner_tools + sales_tools + purchase_tools + stock_tools + crm_tools + account_tools
 
     # Register a single, central tool call handler
     @app.call_tool()
